@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>Árvore de Natal Digital — Thais e Juan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap" rel="stylesheet">
+
+
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="ouro" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffeeb0"/><stop offset=".55" stop-color="#f7c948"/><stop offset="1" stop-color="#d9930d"/>
+    </linearGradient>
+    <g id="desenho-estrela">
+      <path d="M50 2 L61.8 36.4 L98 37.2 L69.2 59.3 L79.4 94.8 L50 74.6 L20.6 94.8 L30.8 59.3 L2 37.2 L38.2 36.4 Z"
+            fill="url(#ouro)" stroke="#b97a08" stroke-width="1.6" stroke-linejoin="round"/>
+      <path d="M50 2 L50 74.6 L20.6 94.8 L30.8 59.3 L2 37.2 L38.2 36.4 Z" fill="rgba(255,255,255,.3)"/>
+      <path d="M50 14 L57 36 L50 62 L43 36 Z" fill="rgba(255,255,255,.35)"/>
+    </g>
+    <pattern id="bolinhas-brancas" width="18" height="18" patternUnits="userSpaceOnUse">
+      <circle cx="5" cy="5" r="2.6" fill="rgba(255,255,255,.75)"/>
+      <circle cx="14" cy="14" r="2.6" fill="rgba(255,255,255,.55)"/>
+    </pattern>
+    <pattern id="listras-claras" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(24)">
+      <rect width="6" height="16" fill="rgba(255,255,255,.35)"/>
+    </pattern>
+    <g id="desenho-laco">
+      <path d="M0 0 C-26 -20 -40 -6 -34 4 C-29 13 -12 10 0 0 Z"/>
+      <path d="M0 0 C26 -20 40 -6 34 4 C29 13 12 10 0 0 Z"/>
+      <circle cx="0" cy="1" r="6.5"/>
+    </g>
+  </defs>
+</svg>
+
+
+<div id="ceu" aria-hidden="true">
+  <div id="ceu-noite"></div>
+  <div id="ceu-dia"></div>
+  <div class="nuvem nuvem-noite" style="left:-8%;top:52%;width:64vw;height:9vh"></div>
+  <div class="nuvem nuvem-noite" style="right:-12%;top:66%;width:72vw;height:11vh"></div>
+  <div class="nuvem nuvem-noite" style="left:4%;top:82%;width:84vw;height:10vh"></div>
+  <div class="nuvem nuvem-dia" style="left:-6%;top:16%;width:58vw;height:7vh"></div>
+  <div class="nuvem nuvem-dia" style="right:-8%;top:30%;width:62vw;height:8vh"></div>
+  <div class="nuvem nuvem-dia" style="left:10%;top:58%;width:70vw;height:8vh"></div>
+</div>
+
+<button class="botao-fixo" id="btn-musica" type="button" aria-label="Ligar ou pausar a musiquinha">♪</button>
+
+
+<main id="tela-inicial">
+  <button id="estrela-grande" type="button" aria-label="Toque na estrela para ela cair no topo da árvore">
+    <span class="brilho-cruz" aria-hidden="true"></span>
+    <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#desenho-estrela"/></svg>
+  </button>
+  <p id="frase-inicial"></p>
+  <h1 id="nomes"></h1>
+  <p id="natais-juntos"></p>
+  <p id="assinatura"></p>
+  <p id="dica-toque">Toque na estrela ✨</p>
+</main>
+
+
+<section id="tela-arvore" aria-label="Árvore de Natal" inert>
+  <h2 id="titulo-arvore"></h2>
+  <div id="chao-neve" aria-hidden="true"></div>
+  <svg class="pinheiro-fundo" style="left:1%" width="64" height="140" viewBox="0 0 70 150" aria-hidden="true">
+    <path d="M35 0 L56 52 L45 52 L62 96 L49 96 L66 140 L4 140 L21 96 L8 96 L25 52 L14 52 Z" fill="#8fa9c4"/></svg>
+  <svg class="pinheiro-fundo" style="right:1%" width="80" height="172" viewBox="0 0 70 150" aria-hidden="true">
+    <path d="M35 0 L56 52 L45 52 L62 96 L49 96 L66 140 L4 140 L21 96 L8 96 L25 52 L14 52 Z" fill="#7d97b5"/></svg>
+  <svg class="pinheiro-fundo" style="left:13%" width="42" height="92" viewBox="0 0 70 150" aria-hidden="true">
+    <path d="M35 0 L56 52 L45 52 L62 96 L49 96 L66 140 L4 140 L21 96 L8 96 L25 52 L14 52 Z" fill="#a9bed6"/></svg>
+  <svg class="pinheiro-fundo" style="right:14%" width="46" height="100" viewBox="0 0 70 150" aria-hidden="true">
+    <path d="M35 0 L56 52 L45 52 L62 96 L49 96 L66 140 L4 140 L21 96 L8 96 L25 52 L14 52 Z" fill="#a9bed6"/></svg>
+
+  <div id="palco">
+    
+    <svg id="arvore-svg" viewBox="0 0 440 640" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+      <defs>
+        <linearGradient id="verde-a" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#4d9a52"/><stop offset="1" stop-color="#2c6b34"/>
+        </linearGradient>
+        <linearGradient id="verde-b" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#3f8c47"/><stop offset="1" stop-color="#265c2e"/>
+        </linearGradient>
+        <linearGradient id="verde-c" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#57a75c"/><stop offset="1" stop-color="#35793c"/>
+        </linearGradient>
+        
+        <filter id="aquarela" x="-6%" y="-4%" width="112%" height="108%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.014 0.02" numOctaves="2" seed="7" result="onda"/>
+          <feDisplacementMap in="SourceGraphic" in2="onda" scale="15"/>
+        </filter>
+      </defs>
+      <ellipse cx="220" cy="616" rx="172" ry="20" fill="rgba(150,170,205,.35)"/>
+      <g stroke-linejoin="round">
+        
+        <path d="M205 535 Q211 500 211 455 L229 455 Q229 506 238 535 L238 610 L202 610 Z" fill="#76502f"/>
+        <path d="M213 548 Q220 500 218 463" fill="none" stroke="#a77a4b" stroke-width="4" opacity=".55"/>
+        
+        <path d="M220 18 C207 47 197 73 185 104 C166 119 151 141 137 161 C155 155 168 160 179 171 C155 168 132 180 112 201 C140 193 159 199 174 214 C146 210 117 229 91 252 C130 239 157 250 178 267 C145 263 111 282 72 315 C119 298 158 313 181 335 C142 328 103 353 45 393 C105 370 151 386 185 412 C142 402 96 430 24 478 C102 447 157 463 193 493 C151 487 103 510 45 553 C126 526 178 543 205 568 L235 568 C262 543 314 526 395 553 C337 510 289 487 247 493 C283 463 338 447 416 478 C344 430 298 402 255 412 C289 386 335 370 395 393 C337 353 298 328 259 335 C282 313 321 298 368 315 C329 282 295 263 262 267 C283 250 310 239 349 252 C323 229 294 210 266 214 C281 199 300 193 328 201 C308 180 285 168 261 171 C272 160 285 155 303 161 C289 141 274 119 255 104 C243 73 233 47 220 18 Z" fill="#174b32"/>
+        <path d="M220 34 C207 74 193 105 172 140 C190 130 205 136 218 151 C231 136 250 130 268 140 C247 105 233 74 220 34Z" fill="#286b43"/>
+        <path d="M220 112 C195 147 173 178 145 218 C176 203 198 211 220 235 C242 211 264 203 295 218 C267 178 245 147 220 112Z" fill="#2f7948"/>
+        <path d="M220 190 C184 227 153 260 113 304 C158 282 192 293 220 323 C248 293 282 282 327 304 C287 260 256 227 220 190Z" fill="#24643e"/>
+        <path d="M220 278 C174 319 133 354 82 407 C141 378 188 391 220 427 C252 391 299 378 358 407 C307 354 266 319 220 278Z" fill="#2d7545"/>
+        <path d="M220 378 C165 418 119 457 52 514 C128 480 183 495 220 534 C257 495 312 480 388 514 C321 457 275 418 220 378Z" fill="#205d3b"/>
+        <path d="M220 468 C178 497 145 526 104 557 C154 542 190 552 220 580 C250 552 286 542 336 557 C295 526 262 497 220 468Z" fill="#286b42"/>
+        
+        <g fill="none" stroke-linecap="round">
+          <path d="M220 52 L208 105 M220 132 L177 203 M220 132 L263 203 M220 222 L145 292 M220 222 L295 292 M220 322 L104 394 M220 322 L336 394 M220 424 L72 500 M220 424 L368 500 M220 510 L124 555 M220 510 L316 555" stroke="#75a96a" stroke-width="8" opacity=".42"/>
+          <path d="M190 151 Q160 160 142 187 M250 151 Q280 160 298 187 M170 247 Q137 260 112 291 M270 247 Q303 260 328 291 M150 348 Q112 367 83 398 M290 348 Q328 367 357 398 M120 452 Q91 468 60 495 M320 452 Q349 468 380 495" stroke="#9bc17c" stroke-width="5" opacity=".28"/>
+        </g>
+      </g>
+      
+      <g id="galhos" aria-hidden="true"></g>
+      
+      <g id="guirlandas" fill="none" stroke="rgba(96,74,34,.55)" stroke-width="2" aria-hidden="true">
+        <path d="M168 196 Q220 232 272 196"/>
+        <path d="M140 268 Q220 312 300 268"/>
+        <path d="M112 344 Q220 396 328 344"/>
+        <path d="M84 424 Q220 484 356 424"/>
+        <path d="M58 506 Q220 574 382 506"/>
+      </g>
+    </svg>
+
+    <div id="luzinhas" aria-hidden="true"></div>
+    <div id="bolinhas"></div>
+
+    <button id="estrela-topo" type="button" aria-label="Toque na estrela do topo para ver nosso tempo">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#desenho-estrela"/></svg>
+    </button>
+
+    
+    <div id="presentes">
+      <button class="presente" id="presente-vale" type="button" style="--atraso:3.75s" aria-label="Abrir o presente vermelho: vale">
+        <svg viewBox="0 0 120 112" aria-hidden="true">
+          <ellipse cx="60" cy="104" rx="46" ry="7" fill="rgba(120,140,175,.35)"/>
+          <rect x="16" y="40" width="88" height="62" rx="6" fill="#c0392b"/>
+          <rect x="16" y="40" width="88" height="62" rx="6" fill="url(#bolinhas-brancas)"/>
+          <rect x="52" y="40" width="16" height="62" fill="#f7ead0"/>
+          <rect x="9" y="27" width="102" height="20" rx="6" fill="#a93226"/>
+          <rect x="9" y="27" width="102" height="20" rx="6" fill="url(#bolinhas-brancas)"/>
+          <rect x="52" y="27" width="16" height="20" fill="#f7ead0"/>
+          <use href="#desenho-laco" transform="translate(60 24)" fill="#f3d98b"/>
+        </svg>
+      </button>
+      <button class="presente" id="presente-carta" type="button" style="--atraso:3.9s" aria-label="Abrir o presente azul: carta">
+        <svg viewBox="0 0 120 112" aria-hidden="true">
+          <ellipse cx="60" cy="104" rx="48" ry="7" fill="rgba(120,140,175,.35)"/>
+          <rect x="13" y="38" width="94" height="64" rx="6" fill="#7d9cc4"/>
+          <rect x="13" y="38" width="94" height="64" rx="6" fill="url(#listras-claras)"/>
+          <rect x="51" y="38" width="18" height="64" fill="#c0392b"/>
+          <rect x="6" y="24" width="108" height="21" rx="6" fill="#93a9c6"/>
+          <rect x="6" y="24" width="108" height="21" rx="6" fill="url(#listras-claras)"/>
+          <rect x="51" y="24" width="18" height="21" fill="#c0392b"/>
+          <use href="#desenho-laco" transform="translate(60 21) scale(1.18)" fill="#c0392b"/>
+        </svg>
+      </button>
+      <button class="presente" id="presente-vale2" type="button" style="--atraso:4.05s" aria-label="Abrir o presente rosa: outro vale">
+        <svg viewBox="0 0 120 112" aria-hidden="true">
+          <ellipse cx="60" cy="104" rx="44" ry="7" fill="rgba(120,140,175,.35)"/>
+          <rect x="18" y="44" width="84" height="58" rx="6" fill="#e8a7bb"/>
+          <rect x="18" y="44" width="84" height="58" rx="6" fill="url(#bolinhas-brancas)"/>
+          <rect x="53" y="44" width="14" height="58" fill="#fff6ec"/>
+          <rect x="11" y="31" width="98" height="19" rx="6" fill="#d98ba6"/>
+          <rect x="53" y="31" width="14" height="19" fill="#fff6ec"/>
+          <use href="#desenho-laco" transform="translate(60 28) scale(.92)" fill="#fff6ec"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+  <p id="dica-arvore">Toque nas bolinhas, nos presentes e na estrela do topo</p>
+</section>
+
+<canvas id="neve" aria-hidden="true"></canvas>
+
+
+<div class="fundo-modal" id="modal-bolinha" role="dialog" aria-modal="true" aria-label="Foto da bolinha">
+  <div class="conteudo-modal">
+    <button class="fechar" data-fechar type="button" aria-label="Fechar">✕</button>
+    <div id="fio-bolinha" aria-hidden="true"></div>
+    <div id="pendurada">
+      <div id="tampinha-bolinha" aria-hidden="true"></div>
+      <div id="foto-bolinha"><span class="simbolo" id="simbolo-bolinha">♥</span></div>
+    </div>
+    <h2 id="titulo-bolinha"></h2>
+    <p id="mensagem-bolinha"></p>
+    <div id="nav-bolinha">
+      <button id="bolinha-anterior" type="button" aria-label="Bolinha anterior">‹</button>
+      <span id="contador-bolinha"></span>
+      <button id="bolinha-proxima" type="button" aria-label="Próxima bolinha">›</button>
+    </div>
+  </div>
+</div>
+
+
+<div class="fundo-modal" id="modal-vale" role="dialog" aria-modal="true" aria-label="Vale presente">
+  <div class="conteudo-modal">
+    <button class="fechar" data-fechar type="button" aria-label="Fechar">✕</button>
+    <div id="envelope-cena">
+      <div id="envelope-tras" aria-hidden="true"></div>
+      <div id="envelope-aba" aria-hidden="true"></div>
+      <div id="vale-cartao">
+        <p class="natal-de">✦ NATAL DE <span id="vale-ano"></span> ✦</p>
+        <p id="vale-palavra">Vale</p>
+        <p id="vale-direito">Este vale dá direito a</p>
+        <h2 id="vale-titulo"></h2>
+        <p id="vale-texto"></p>
+        <p id="vale-faixa">VÁLIDO PARA SEMPRE ♥</p>
+      </div>
+      <div id="envelope-frente" aria-hidden="true"><span id="envelope-para"></span></div>
+    </div>
+  </div>
+</div>
+
+
+<div class="fundo-modal" id="modal-carta" role="dialog" aria-modal="true" aria-label="Carta">
+  <div class="conteudo-modal">
+    <button class="fechar" data-fechar type="button" aria-label="Fechar">✕</button>
+    <div id="carta-cartao">
+      <div id="carta-selo" aria-hidden="true"></div>
+      <p id="carta-para"></p>
+      <h2 id="carta-titulo"></h2>
+      <p class="enfeite">— ✦ —</p>
+      <p id="carta-texto"></p>
+      <p class="script" id="carta-assinatura"></p>
+    </div>
+  </div>
+</div>
+
+
+<div class="fundo-modal" id="modal-contador" role="dialog" aria-modal="true" aria-label="Nosso tempo">
+  <div class="conteudo-modal">
+    <button class="fechar" data-fechar type="button" aria-label="Fechar">✕</button>
+    <div id="estrela-contador" aria-hidden="true">
+      <svg viewBox="0 0 100 100"><use href="#desenho-estrela"/></svg>
+    </div>
+    <p id="contador-frase-topo">Nossa estrela brilha há</p>
+    <div id="grade-contador">
+      <div class="unidade"><div class="numero" id="c-anos">0</div><div class="rotulo">anos</div></div>
+      <div class="unidade"><div class="numero" id="c-meses">0</div><div class="rotulo">meses</div></div>
+      <div class="unidade"><div class="numero" id="c-dias">0</div><div class="rotulo">dias</div></div>
+    </div>
+    <p id="contador-relogio">e contando <strong id="c-relogio">00:00:00</strong></p>
+    <p id="contador-desde"></p>
+    <p id="contador-frase"></p>
+    <button id="btn-carta-contador" type="button">
+      <span class="deixou" id="carta-deixou"></span>
+      <span class="para" id="carta-para-contador"></span>
+    </button>
+  </div>
+</div>
+
+
+<div id="painel" role="dialog" aria-modal="true" aria-label="Personalizar a árvore">
+  <div class="miolo">
+    <h2>Personalizar sua árvore</h2>
+    
+
+    <label for="campo-recebe">Nome de quem recebe o presente</label>
+    <input type="text" id="campo-recebe">
+    <label for="campo-envia">Seu nome (quem envia)</label>
+    <input type="text" id="campo-envia">
+    <label for="campo-data">Data em que vocês se conheceram</label>
+    <input type="date" id="campo-data">
+    <label for="campo-frase-contador">Frase do contador (estrela do topo)</label>
+    <textarea id="campo-frase-contador"></textarea>
+
+    <div id="lista-bolinhas"></div>
+    <button class="botao-grande" id="btn-adicionar" type="button">+ Adicionar bolinha (até 9)</button>
+    <button class="botao-grande" id="btn-remover" type="button">− Tirar a última bolinha</button>
+
+    <label for="campo-vale-titulo">Vale do presente vermelho</label>
+    <input type="text" id="campo-vale-titulo">
+    <label for="campo-vale-texto">Texto do vale vermelho</label>
+    <textarea id="campo-vale-texto"></textarea>
+    <label for="campo-vale2-titulo">Vale do presente rosa</label>
+    <input type="text" id="campo-vale2-titulo">
+    <label for="campo-vale2-texto">Texto do vale rosa</label>
+    <textarea id="campo-vale2-texto"></textarea>
+
+    <label for="campo-carta-titulo">Título da carta</label>
+    <input type="text" id="campo-carta-titulo">
+    <label for="campo-carta-texto">Texto da carta</label>
+    <textarea id="campo-carta-texto" style="min-height:150px"></textarea>
+
+    <button class="botao-grande" id="btn-baixar" type="button">⬇ Baixar arquivo para enviar</button>
+    <p class="nota">
+    </p>
+    <button class="botao-grande" id="btn-fechar-painel" type="button">Voltar para a árvore</button>
+  </div>
+</div>
+
+
+  <script src="script.js"></script>
+
+<footer class="rodape">Feito com carinho 💗 por Thais Lima · 2026</footer>
+</body>
+</html>
